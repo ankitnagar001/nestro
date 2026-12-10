@@ -1,0 +1,57 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 600" width="600" height="600">
+  <defs>
+    <linearGradient id="prodBg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#F6F2EC"/>
+      <stop offset="100%" stop-color="#ECE3D6"/>
+    </linearGradient>
+    <radialGradient id="prodGlow" cx="50%" cy="46%" r="44%">
+      <stop offset="0%" stop-color="#FFFFFF" stop-opacity="0.65"/>
+      <stop offset="100%" stop-color="#EFE7DC" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="chairFill" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#EFE8DD"/>
+      <stop offset="100%" stop-color="#E2D5C4"/>
+    </linearGradient>
+    <linearGradient id="groundFade" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#8b5e3c" stop-opacity="0"/>
+      <stop offset="50%" stop-color="#8b5e3c" stop-opacity="0.25"/>
+      <stop offset="100%" stop-color="#8b5e3c" stop-opacity="0"/>
+    </linearGradient>
+  </defs>
+
+  <!-- Warm Nestro Card Surface -->
+  <rect width="600" height="600" fill="url(#prodBg)"/>
+  <circle cx="300" cy="285" r="220" fill="url(#prodGlow)"/>
+
+  <!-- Delicate Architectural Frame Halo -->
+  <circle cx="300" cy="282" r="142" fill="#E6DACB" fill-opacity="0.45"/>
+  <circle cx="300" cy="282" r="154" fill="none" stroke="#C8B49E" stroke-opacity="0.45" stroke-width="1.5" stroke-dasharray="4 6"/>
+
+  <!-- Soft Floor Shadow -->
+  <ellipse cx="300" cy="398" rx="108" ry="12" fill="#5C402C" fill-opacity="0.09"/>
+
+  <!-- Crafted Armchair Vector -->
+  <g transform="translate(185,172)" fill="none" stroke-linecap="round" stroke-linejoin="round">
+    <!-- Curved Backrest -->
+    <path d="M42 126 V72 C42 32 76 14 115 14 C154 14 188 32 188 72 V126" fill="url(#chairFill)" stroke="#6F4E37" stroke-width="4.5"/>
+    <!-- Subtle Tufted Inner Line -->
+    <path d="M64 112 V74 C64 49 85 36 115 36 C145 36 166 49 166 74 V112" stroke="#B7987A" stroke-opacity="0.7" stroke-width="2.2"/>
+
+    <!-- Plush Accent Cushion -->
+    <path d="M62 122 C62 106 86 100 115 104 C144 100 168 106 168 122 V146 H62 Z" fill="#D9C5B0" fill-opacity="0.55" stroke="#6F4E37" stroke-width="3.5"/>
+
+    <!-- Sculpted Armrests & Base -->
+    <path d="M24 114 C24 94 48 94 48 114 V152 H182 V114 C182 94 206 94 206 114 V166 C206 178 196 184 184 184 H46 C34 184 24 178 24 166 Z" fill="url(#chairFill)" stroke="#5C402C" stroke-width="4.5"/>
+
+    <!-- Seat Seam -->
+    <line x1="48" y1="152" x2="182" y2="152" stroke="#8B5E3C" stroke-opacity="0.6" stroke-width="2.5"/>
+
+    <!-- Angled Solid Oak Legs -->
+    <path d="M52 184 L44 218 H59 L68 184" fill="#8B5E3C" fill-opacity="0.22" stroke="#5C402C" stroke-width="4"/>
+    <path d="M178 184 L186 218 H171 L162 184" fill="#8B5E3C" fill-opacity="0.22" stroke="#5C402C" stroke-width="4"/>
+  </g>
+
+  <!-- Minimalist Divider & Brand Signature -->
+  <line x1="190" y1="435" x2="410" y2="435" stroke="url(#groundFade)" stroke-width="1.5"/>
+  <text x="300" y="468" text-anchor="middle" fill="#6F4E37" fill-opacity="0.65" font-family="Georgia, serif" font-size="16" letter-spacing="7">NESTRO.</text>
+</svg>

@@ -1,0 +1,78 @@
+@import "tailwindcss";
+
+:root {
+  --background: #FAF7F4;
+  --foreground: #2c2016;
+  --card: #ffffff;
+  --card-foreground: #2c2016;
+  --popover: #ffffff;
+  --popover-foreground: #2c2016;
+  --primary: #2c2016;
+  --primary-foreground: #ffffff;
+  --secondary: #f3ece3;
+  --secondary-foreground: #2c2016;
+  --muted: #f5efe7;
+  --muted-foreground: #6d5c4d;
+  --accent: #ede2d5;
+  --accent-foreground: #2c2016;
+  --border: #e6dccf;
+  --input: #e6dccf;
+  --ring: #8b5e3c;
+}
+
+@theme inline {
+  --font-inter: "Inter", system-ui, -apple-system, sans-serif;
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+}
+
+body {
+  background: #F8F5F1;
+  color: #2c2016;
+}
+
+.card-image {
+  background-position: top;
+}
+
+.nestro-hero-swiper .swiper-pagination {
+  bottom: 18px !important;
+}
+
+.nestro-hero-swiper .swiper-pagination-bullet {
+  width: 8px;
+  height: 8px;
+  background: rgba(255, 255, 255, 0.45);
+  opacity: 1;
+  transition: all 0.25s ease;
+}
+
+.nestro-hero-swiper .swiper-pagination-bullet-active {
+  width: 22px;
+  border-radius: 9999px;
+  background: #d6bfa7;
+}
+
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
