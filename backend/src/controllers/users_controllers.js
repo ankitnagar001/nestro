@@ -334,8 +334,8 @@ const logout = (req, res) => {
     try {
         res.clearCookie('jwt', {
             httpOnly: true,
-            secure: false, // Must match your initialization setup
-            sameSite: 'strict',
+            secure: true, // Must match your initialization setup
+            sameSite: 'none',
             path: '/'
         });
 
