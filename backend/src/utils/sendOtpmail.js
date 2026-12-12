@@ -27,6 +27,10 @@ const getEtherealTransporter = async () => {
 const sendOtpMail = async (email, otp, name = "") => {
   const digits = String(otp || "").split("");
   const greetingName = name ? name.trim() : "there";
+  const siteUrl = (process.env.FRONTEND_URL || "http://localhost:3000")
+    .split(",")[0]
+    .trim()
+    .replace(/\/$/, "");
 
   const htmlContent = `<!DOCTYPE html>
 <html lang="en">
@@ -123,11 +127,11 @@ const sendOtpMail = async (email, otp, name = "") => {
           <tr>
             <td align="center" style="padding:24px 28px 28px;background-color:#ffffff;">
               <p style="margin:0 0 10px;font-size:12px;">
-                <a href="http://localhost:3000/store" style="color:#8b5e3c;text-decoration:none;font-weight:600;margin:0 8px;">Store</a>
+                <a href="${siteUrl}/store" style="color:#8b5e3c;text-decoration:none;font-weight:600;margin:0 8px;">Store</a>
                 <span style="color:#d6c8b8;">&bull;</span>
-                <a href="http://localhost:3000/showrooms" style="color:#8b5e3c;text-decoration:none;font-weight:600;margin:0 8px;">Showrooms</a>
+                <a href="${siteUrl}/showrooms" style="color:#8b5e3c;text-decoration:none;font-weight:600;margin:0 8px;">Showrooms</a>
                 <span style="color:#d6c8b8;">&bull;</span>
-                <a href="http://localhost:3000/contact" style="color:#8b5e3c;text-decoration:none;font-weight:600;margin:0 8px;">Support</a>
+                <a href="${siteUrl}/contact" style="color:#8b5e3c;text-decoration:none;font-weight:600;margin:0 8px;">Support</a>
               </p>
 
               <p style="margin:0 0 6px;font-size:12px;color:#6d5c4d;">
@@ -135,9 +139,9 @@ const sendOtpMail = async (email, otp, name = "") => {
               </p>
 
               <p style="margin:0;font-size:11px;color:#9ca3af;">
-                <a href="http://localhost:3000/privacy-policy" style="color:#6d5c4d;text-decoration:none;">Privacy Policy</a>
+                <a href="${siteUrl}/privacy-policy" style="color:#6d5c4d;text-decoration:none;">Privacy Policy</a>
                 &nbsp;|&nbsp;
-                <a href="http://localhost:3000/terms" style="color:#6d5c4d;text-decoration:none;">Terms &amp; Conditions</a>
+                <a href="${siteUrl}/terms" style="color:#6d5c4d;text-decoration:none;">Terms &amp; Conditions</a>
                 &nbsp;|&nbsp;
                 &copy; ${new Date().getFullYear()} Nestro
               </p>

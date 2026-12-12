@@ -19,9 +19,33 @@ import cookieParser from "cookie-parser"
 
 
 const server = express();
-server.use(express.json())
-server.use(cookieParser())
-server.use(cors({ origin: process.env.FRONTEND_URL, credentials: true }))
+server.set("trust proxy", 1);
+server.use(express.json());
+server.use(cookieParser());
+
+const allowedOrigins = new Set([
+    "http://localhost:3000",
+    "http://127.0.0.1:3000",
+    ...(process.env.FRONTEND_URL || "")
+        .split(",")
+        .map((url) => url.trim().replace(/\/$/, ""))
+        .filter(Boolean),
+]);
+
+server.use(cors({
+    origin: (origin, callback) => {
+        if (!origin) return callback(null, true);
+        const normalized = origin.replace(/\/$/, "");
+        if (
+            allowedOrigins.has(normalized) ||
+            /^https:\/\/[a-z0-9-]+\.vercel\.app$/i.test(normalized)
+        ) {
+            return callback(null, true);
+        }
+        return callback(new Error(`Not allowed by CORS: ${origin}`));
+    },
+    credentials: true,
+}));
 
 //  api routers
 server.use("/api/categories", categoryRouter)
@@ -37,7 +61,7 @@ server.use("/api/banners", bannerRouter)
 server.use("/api/transactions", transactionRouter)
 
 
-const PORT = process.env.PORT
+const PORT = process.env.PORT || 5000;
 
 server.get("/api", (req, res) => {
 

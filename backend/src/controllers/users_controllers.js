@@ -80,6 +80,16 @@ const resendOtp = async (req, res) => {
 
 }
 
+const getCookieOptions = () => {
+    const isProd = process.env.NODE_ENV === "production";
+    return {
+        httpOnly: true,
+        secure: isProd,
+        sameSite: isProd ? "none" : "lax",
+        path: "/",
+    };
+};
+
 // login api 
 
 const login = async (req, res) => {
@@ -118,9 +128,7 @@ const login = async (req, res) => {
 
         res.cookie('jwt', token, {
             maxAge: 7 * 24 * 60 * 60 * 1000,
-            httpOnly: true,
-            secure: false,
-            sameSite: "lax"
+            ...getCookieOptions(),
         });
 
         const safeUser = user.toObject();
@@ -332,12 +340,16 @@ const deleteById = async (req, res) => {
 
 const logout = (req, res) => {
     try {
+<<<<<<< HEAD
         res.clearCookie('jwt', {
             httpOnly: true,
             secure: true, // Must match your initialization setup
             sameSite: 'none',
             path: '/'
         });
+=======
+        res.clearCookie('jwt', getCookieOptions());
+>>>>>>> 19b1f77 (production ready proxy cors and cookies)
 
         sendSuccess(res, "logout successfull")
 
