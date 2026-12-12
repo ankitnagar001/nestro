@@ -15,12 +15,12 @@ export const dynamic = "force-dynamic";
 export default async function Homepage() {
 
   const [categoryRes, productRes, roomRes] = await Promise.all([
-    fecthcategory({ status: true }),
+    fecthcategory(),
     fetchProduct({ status: true }),
     fectroomApi(),
   ]);
 
-  const categories = categoryRes?.data || [];
+  const categories = (categoryRes?.data || []).filter((c) => c.status !== false);
   const allProducts = productRes?.products || [];
   const rooms = roomRes?.data || [];
 

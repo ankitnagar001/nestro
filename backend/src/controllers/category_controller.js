@@ -55,7 +55,9 @@ export const read = async (req, res) => {
         const query = req.query;
         const limit = query.limit ? parseInt(req.query.limit) : 0;
         const filter = {};
-        if (query.status !== undefined && query.status !== "") filter.status = query.status === "true"
+        if (query.status !== undefined && query.status !== "") {
+            filter.status = query.status === "true" ? { $ne: false } : false;
+        }
 
         const allcategory = await categoryModel.find(filter).limit(limit);
 

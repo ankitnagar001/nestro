@@ -78,7 +78,7 @@ export const read = async (req, res) => {
         const sortFilter = { createdAt: -1 };
 
         if (query.status !== undefined && query.status !== "") {
-            filter.status = query.status === "true";
+            filter.status = query.status === "true" ? { $ne: false } : false;
         }
         if (query.bestSeller !== undefined && query.bestSeller !== "") {
             filter.bestSeller = query.bestSeller === "true";
