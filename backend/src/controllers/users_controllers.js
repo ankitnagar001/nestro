@@ -340,16 +340,7 @@ const deleteById = async (req, res) => {
 
 const logout = (req, res) => {
     try {
-<<<<<<< HEAD
-        res.clearCookie('jwt', {
-            httpOnly: true,
-            secure: true, // Must match your initialization setup
-            sameSite: 'none',
-            path: '/'
-        });
-=======
         res.clearCookie('jwt', getCookieOptions());
->>>>>>> 19b1f77 (production ready proxy cors and cookies)
 
         sendSuccess(res, "logout successfull")
 

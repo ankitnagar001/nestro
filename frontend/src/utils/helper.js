@@ -9,15 +9,6 @@ const rawServerUrl = process.env.BACKEND_URL
 const serverBaseUrl = rawServerUrl.trim().replace(/\/$/, "");
 
 const client = axios.create({
-<<<<<<< HEAD
-    baseURL: process.env.NEXT_PUBLIC_BASE_URL,
-    timeout: 60000,
-    withCredentials: true,
-    proxy: false,
-});
-
-export default client
-=======
   baseURL: isBrowser ? "/api" : serverBaseUrl,
   timeout: 60000,
   withCredentials: true,
@@ -25,4 +16,3 @@ export default client
 });
 
 export default client;
->>>>>>> 19b1f77 (production ready proxy cors and cookies)
